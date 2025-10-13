@@ -10,6 +10,21 @@ class Airport(models.Model):
     def __str__(self):
         return f"{self.code} - {self.city}"
 
+class Route(models.Model):
+    departure_airport = models.ForeignKey(Airport, related_name="departures", on_delete=models.CASCADE)
+    arrival_airport = models.ForeignKey(Airport, related_name="arrivals", on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.departure_airport} - {self.arrival_airport}"
+    
+class Pilot(models.Model):
+    name = models.CharField(max_length=200)
+    surname = models.CharField(max_length=200)
+
+    def __str__(self):
+        return f"{self.name} {self.surname}"
+
+    
 class Airline(models.Model):
     name = models.CharField(max_length=200)
     iata_code = models.CharField(max_length=3, unique=True)  
